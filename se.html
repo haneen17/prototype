@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taste - Restaurant Guide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fcfcfc;
+        }
+        .view-hidden { display: none; }
+        .card-shadow {
+            box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
+        }
+        .star-rating .star-btn.active {
+            color: #ef4444;
+            fill: #ef4444;
+        }
+        .pulse {
+            animation: pulse-animation 2s infinite;
+        }
+        @keyframes pulse-animation {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- Navbar -->
+    <nav class="bg-white border-b border-gray-100 px-6 py-4 flex justify-between items-center sticky top-0 z-50">
+        <div class="flex items-center gap-2">
+            <div class="bg-red-500 p-2 rounded-lg text-white">
+                <i data-lucide="utensils-crosses"></i>
+            </div>
+            <span class="text-xl font-bold text-gray-900 tracking-tight">Taste</span>
+        </div>
+        <div id="nav-info" class="hidden flex items-center gap-2">
+            <div class="w-8 h-8 rounded-full bg-red-100 flex items-center justify-center text-red-500">
+                <i data-lucide="user" size="16"></i>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-4xl mx-auto p-4 md:p-8">
+
+        <!-- 1. Login View -->
+        <section id="view-1-login" class="view py-12">
+            <div class="max-w-md mx-auto bg-white p-8 rounded-3xl card-shadow border border-gray-50 text-center">
+                <h2 class="text-2xl font-bold mb-2">Login</h2>
+                <p class="text-gray-400 mb-8">Welcome to our restaurant guide</p>
+                <div class="space-y-4 text-left">
+		    <div>
+                        <label class="block text-sm font-medium mb-1 ml-1">Email</label>
+                        <input type="text" class="w-full px-4 py-3 bg-gray-50 rounded-xl border-none focus:ring-2 focus:ring-red-500 outline-none" placeholder="Enter your Email">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-1 ml-1">Username</label>
+                        <input type="text" class="w-full px-4 py-3 bg-gray-50 rounded-xl border-none focus:ring-2 focus:ring-red-500 outline-none" placeholder="Enter your username">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-1 ml-1">Password</label>
+                        <input type="password" class="w-full px-4 py-3 bg-gray-50 rounded-xl border-none focus:ring-2 focus:ring-red-500 outline-none" placeholder="••••••••">
+                    </div>
+                    <button onclick="showView('view-2-prefs')" class="w-full bg-red-500 text-white py-4 rounded-xl font-bold hover:bg-red-600 transition shadow-lg shadow-red-100">Login</button>
+                </div>
+                <p class="mt-6 text-sm text-gray-500">Don't have an account? <a href="#" class="text-red-500 font-bold">Sign Up</a></p>
+            </div>
+        </section>
+
+        <!-- 2. Preferences Input View -->
+        <section id="view-2-prefs" class="view view-hidden">
+            <h2 class="text-2xl font-bold mb-6 text-center">What are you looking for?</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+                <!-- Food Type -->
+                <div class="bg-white p-6 rounded-2xl border border-gray-100 card-shadow">
+                    <div class="flex items-center gap-3 mb-4">
+                        <i data-lucide="pizza" class="text-red-500"></i>
+                        <h3 class="font-bold">Food Type</h3>
+                    </div>
+                    <input type="text" class="w-full p-3 bg-gray-50 rounded-xl border border-gray-100 focus:ring-2 focus:ring-red-500 outline-none" placeholder="e.g. Pasta, Burger...">
+                </div>
+
+                <!-- Location -->
+                <div class="bg-white p-6 rounded-2xl border border-gray-100 card-shadow">
+                    <div class="flex items-center gap-3 mb-4">
+                        <i data-lucide="map-pin" class="text-red-500"></i>
+                        <h3 class="font-bold">Location</h3>
+                    </div>
+                    <input type="text" class="w-full p-3 bg-gray-50 rounded-xl border border-gray-100 focus:ring-2 focus:ring-red-500 outline-none" placeholder="Enter city or district...">
+                </div>
+
+                <!-- Price -->
+                <div class="bg-white p-6 rounded-2xl border border-gray-100 card-shadow">
+                    <div class="flex items-center gap-3 mb-4">
+                        <i data-lucide="banknote" class="text-red-500"></i>
+                        <h3 class="font-bold">Budget (SAR)</h3>
+                    </div>
+                    <input type="number" class="w-full p-3 bg-gray-50 rounded-xl border border-gray-100 focus:ring-2 focus:ring-red-500 outline-none" placeholder="Max price">
+                </div>
+
+                <!-- Rating -->
+                <div class="bg-white p-6 rounded-2xl border border-gray-100 card-shadow">
+                    <div class="flex items-center gap-3 mb-4">
+                        <i data-lucide="star" class="text-red-500"></i>
+                        <h3 class="font-bold">Rating</h3>
+                    </div>
+                    <div class="flex justify-center gap-2 star-rating">
+                        <button onclick="setRating(1)" class="star-btn p-1 text-gray-300 hover:text-red-400 transition" data-index="1"><i data-lucide="star"></i></button>
+                        <button onclick="setRating(2)" class="star-btn p-1 text-gray-300 hover:text-red-400 transition" data-index="2"><i data-lucide="star"></i></button>
+                        <button onclick="setRating(3)" class="star-btn p-1 text-gray-300 hover:text-red-400 transition" data-index="3"><i data-lucide="star"></i></button>
+                        <button onclick="setRating(4)" class="star-btn p-1 text-gray-300 hover:text-red-400 transition" data-index="4"><i data-lucide="star"></i></button>
+                        <button onclick="setRating(5)" class="star-btn p-1 text-gray-300 hover:text-red-400 transition" data-index="5"><i data-lucide="star"></i></button>
+                    </div>
+                </div>
+            </div>
+            <button onclick="showView('view-3-results')" class="w-full bg-gray-900 text-white py-4 rounded-2xl font-bold text-lg hover:bg-black transition shadow-xl">Search</button>
+        </section>
+
+        <!-- 3. Results View -->
+        <section id="view-3-results" class="view view-hidden">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold">Suggested for You</h2>
+                <button onclick="showView('view-2-prefs')" class="text-red-500 text-sm font-bold">Refine</button>
+            </div>
+            <div class="space-y-4">
+                <div onclick="showView('view-4-map')" class="bg-white p-4 rounded-2xl border border-gray-50 card-shadow flex gap-4 cursor-pointer hover:scale-[1.01] transition transform">
+                    <div class="w-20 h-20 bg-red-100 rounded-xl flex items-center justify-center text-red-400 flex-shrink-0">
+                        <i data-lucide="utensils" size="32"></i>
+                    </div>
+                    <div class="flex-1">
+                        <div class="flex justify-between">
+                            <h3 class="font-bold">Oriental Pearl</h3>
+                            <span class="text-red-500 font-bold">4.8 ★</span>
+                        </div>
+                        <p class="text-gray-400 text-xs mt-1">Indian • Family Friendly • $$</p>
+                        <button class="mt-2 text-red-500 text-xs font-bold underline">Show on Map</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Map View -->
+        <section id="view-4-map" class="view view-hidden">
+            <h2 class="text-2xl font-bold mb-6">Nearby Locations</h2>
+            <div class="bg-gray-100 h-80 rounded-3xl relative overflow-hidden mb-6 border-4 border-white shadow-lg">
+                <div class="w-full h-full flex items-center justify-center text-gray-400 flex-col gap-2">
+                    <i data-lucide="map" size="48"></i>
+                    <p>Interactive Map</p>
+                </div>
+                <div class="absolute top-1/2 left-1/2 bg-red-500 text-white p-2 rounded-full shadow-lg pulse">
+                    <i data-lucide="utensils" size="16"></i>
+                </div>
+            </div>
+            <div class="bg-white p-6 rounded-2xl card-shadow">
+                <h3 class="font-bold mb-4">Recommended Branch</h3>
+                <div class="flex items-center justify-between p-4 bg-gray-50 rounded-xl">
+                    <span class="font-bold">Main Branch (350m away)</span>
+                    <button onclick="showView('view-5-details')" class="text-red-500 text-sm font-bold">Details</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Details View -->
+        <section id="view-5-details" class="view view-hidden">
+            <div class="bg-white rounded-3xl overflow-hidden card-shadow">
+                <div class="h-52 bg-red-500 flex items-end p-8 text-white relative">
+                    <button onclick="showView('view-4-map')" class="absolute top-6 left-6 bg-white/20 p-2 rounded-lg"><i data-lucide="arrow-left"></i></button>
+                    <div>
+                        <h1 class="text-3xl font-bold">Oriental Pearl</h1>
+                        <p class="opacity-80">Authentic flavors from the East</p>
+                    </div>
+                </div>
+                <div class="p-8 space-y-6">
+                    <div>
+                        <h3 class="font-bold text-lg mb-2">About</h3>
+                        <p class="text-gray-500 leading-relaxed">Experience a unique journey through authentic Indian spices in a cozy and modern setting.</p>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="bg-gray-50 flex-1 p-4 rounded-2xl text-center">
+                            <i data-lucide="clock" class="mx-auto mb-1 text-red-500" size="20"></i>
+                            <span class="text-xs block">Open</span>
+                        </div>
+                        <div class="bg-gray-50 flex-1 p-4 rounded-2xl text-center">
+                            <i data-lucide="wifi" class="mx-auto mb-1 text-red-500" size="20"></i>
+                            <span class="text-xs block">WiFi</span>
+                        </div>
+                    </div>
+                    <button onclick="showView('view-6-avail')" class="w-full bg-red-500 text-white py-4 rounded-2xl font-bold shadow-lg">Contact for Availability</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Contact View -->
+        <section id="view-6-avail" class="view view-hidden">
+            <div class="max-w-md mx-auto bg-white p-8 rounded-3xl card-shadow text-center">
+                <h2 class="text-2xl font-bold mb-2">Booking Information</h2>
+                <p class="text-gray-400 mb-8">Contact us directly to reserve your table:</p>
+                <div class="space-y-4 text-left">
+                    <div class="flex items-center gap-4 p-4 bg-gray-50 rounded-2xl border border-gray-100">
+                        <div class="bg-green-100 p-3 rounded-xl text-green-600"><i data-lucide="phone"></i></div>
+                        <div><p class="text-xs text-gray-400">Phone</p><p class="font-bold">+966 11 000 0000</p></div>
+                    </div>
+                    <div class="flex items-center gap-4 p-4 bg-gray-50 rounded-2xl border border-gray-100">
+                        <div class="bg-blue-100 p-3 rounded-xl text-blue-600"><i data-lucide="message-square"></i></div>
+                        <div><p class="text-xs text-gray-400">WhatsApp</p><p class="font-bold">+966 50 000 0000</p></div>
+                    </div>
+                </div>
+                <button onclick="showView('view-5-details')" class="w-full mt-8 bg-gray-900 text-white py-4 rounded-xl font-bold">Back</button>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        lucide.createIcons();
+        function showView(viewId) {
+            document.querySelectorAll('.view').forEach(v => v.classList.add('view-hidden'));
+            document.getElementById(viewId).classList.remove('view-hidden');
+            if (viewId !== 'view-1-login') document.getElementById('nav-info').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        function setRating(rating) {
+            const stars = document.querySelectorAll('.star-btn');
+            stars.forEach((star, index) => {
+                if (index < rating) star.classList.add('active');
+                else star.classList.remove('active');
+            });
+        }
+    </script>
+</body>
+</html>
